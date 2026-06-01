@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Retrieval Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <h1 class="header-title">AI Document Retrieval Assistant</h1>
+            <p class="header-subtitle">Transform documents into searchable knowledge using intelligent AI-powered retrieval.</p>
+        </div>
+        <div class="header-controls">
+            <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <button class="notification-btn" title="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notification-badge"></span>
+            </button>
+            <div class="user-avatar">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E" alt="User">
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">AI</div>
+                <h2 class="app-name">AI Document Retrieval Assistant</h2>
+                <p class="app-description">Transform documents into searchable knowledge using intelligent AI-powered retrieval.</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"></polyline>
+                        <polyline points="12 12 20 7.5"></polyline>
+                        <polyline points="12 12 12 21"></polyline>
+                        <polyline points="12 12 4 7.5"></polyline>
+                    </svg>
+                    Dashboard
+                </button>
+                <button class="nav-item" data-section="documents">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                        <polyline points="13 2 13 9 20 9"></polyline>
+                    </svg>
+                    Documents
+                </button>
+                <button class="nav-item" data-section="knowledge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <path d="M12 1v6m0 6v6"></path>
+                        <path d="M4.22 4.22l4.24 4.24m3.08 3.08l4.24 4.24"></path>
+                        <path d="M1 12h6m6 0h6"></path>
+                        <path d="M4.22 19.78l4.24-4.24m3.08-3.08l4.24-4.24"></path>
+                    </svg>
+                    Knowledge Base
+                </button>
+                <button class="nav-item" data-section="assistant">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    AI Assistant
+                </button>
+                <button class="nav-item" data-section="analytics">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="2" x2="12" y2="22"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    Analytics
+                </button>
+                <button class="nav-item" data-section="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m3.08 3.08l4.24 4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m3.08-3.08l4.24-4.24"></path>
+                    </svg>
+                    Settings
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Statistics Cards -->
+            <section class="statistics-section">
+                <div class="stat-card">
+                    <div class="stat-icon">📄</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Documents Indexed</p>
+                        <p class="stat-value" id="docsIndexed">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Queries Processed</p>
+                        <p class="stat-value" id="queriesProcessed">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Knowledge Sources</p>
+                        <p class="stat-value" id="knowledgeSources">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Retrieval Performance</p>
+                        <p class="stat-value">High Relevance</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Two Column Layout -->
+            <div class="dashboard-grid">
+                <!-- Left Column -->
+                <div class="left-column">
+                    <!-- Document Repository -->
+                    <section class="card document-repository">
+                        <div class="card-header">
+                            <h3>Document Repository</h3>
+                            <p class="card-description">Upload and organize your knowledge sources for intelligent retrieval.</p>
+                        </div>
+
+                        <div class="upload-area" id="uploadArea">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p class="upload-text">Drag and drop your documents here</p>
+                            <p class="upload-subtext">or</p>
+                            <button class="upload-btn" id="uploadBtn">Choose Files</button>
+                            <p class="upload-formats">PDF, DOCX, TXT (Max 50MB)</p>
+                        </div>
+                        <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt" style="display: none;">
+
+                        <div class="uploaded-documents" id="uploadedDocuments">
+                            <!-- Uploaded documents appear here -->
+                        </div>
+                    </section>
+
+                    <!-- Document Insights -->
+                    <section class="card document-insights">
+                        <div class="card-header">
+                            <h3>Document Insights</h3>
+                        </div>
+                        <div class="insights-container" id="insightsContainer">
+                            <!-- Document insights appear here -->
+                        </div>
+                    </section>
+
+                    <!-- Recent Queries -->
+                    <section class="card recent-queries">
+                        <div class="card-header">
+                            <h3>Recent Queries</h3>
+                        </div>
+                        <div class="query-suggestions">
+                            <button class="query-card" onclick="sendMessage('What are the important topics?')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                What are the important topics?
+                            </button>
+                            <button class="query-card" onclick="sendMessage('Summarize this document.')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                Summarize this document.
+                            </button>
+                            <button class="query-card" onclick="sendMessage('List key concepts.')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                List key concepts.
+                            </button>
+                            <button class="query-card" onclick="sendMessage('Generate study notes.')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                Generate study notes.
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-column">
+                    <!-- AI Assistant -->
+                    <section class="card ai-assistant">
+                        <div class="card-header">
+                            <div>
+                                <h3>AI Assistant</h3>
+                                <p class="card-description">Ask questions, explore knowledge sources, and interact with information through a conversational AI experience.</p>
+                            </div>
+                            <div class="assistant-status">
+                                <span class="status-indicator online"></span>
+                                <span>Retrieval Engine Online</span>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="sendMessage('Summarize this document')">
+                                <span>Summarize this document</span>
+                            </button>
+                            <button class="action-btn" onclick="sendMessage('List key concepts')">
+                                <span>List key concepts</span>
+                            </button>
+                            <button class="action-btn" onclick="sendMessage('Generate study notes')">
+                                <span>Generate study notes</span>
+                            </button>
+                            <button class="action-btn" onclick="sendMessage('Explain important topics')">
+                                <span>Explain important topics</span>
+                            </button>
+                        </div>
+
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message ai-message fade-in">
+                                    <div class="message-avatar ai-avatar">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path>
+                                            <circle cx="12" cy="8" r="1.5"></circle>
+                                            <path d="M9.5 15s.75 2 2.5 2 2.5-2 2.5-2"></path>
+                                            <path d="M8 12h1"></path>
+                                            <path d="M15 12h1"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="message-content">
+                                        <p>Welcome to the AI Document Retrieval Assistant. Ask questions, explore knowledge sources, and interact with information through a conversational AI experience.</p>
+                                        <span class="message-time">Just now</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-area">
+                            <div class="input-wrapper">
+                                <input type="text" id="chatInput" placeholder="Ask a question about your documents..." class="chat-input">
+                                <button id="sendBtn" class="send-btn" title="Send message">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.8429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.6563168,11.6889879 L4.13399899,2.89157704 C3.34915502,2.39 2.40734225,2.50636533 1.77946707,3.0776695 C0.994623095,3.80788022 0.837654326,4.897976 1.15159189,5.68346272 L3.03521743,12.1244557 C3.03521743,12.2815531 3.19218622,12.4744748 3.50612381,12.4744748 L16.6915026,11.6889879 C16.6915026,11.6889879 17.1624089,11.6889879 17.1624089,12.0604516 C17.1624089,12.4744748 16.6915026,12.4744748 16.6915026,12.4744748 Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <section class="analytics-section">
+                <div class="analytics-card">
+                    <h4>Retrieval Accuracy</h4>
+                    <div class="accuracy-display">
+                        <p class="accuracy-number">93%</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 93%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h4>Knowledge Coverage</h4>
+                    <p class="coverage-display">Comprehensive</p>
+                </div>
+                <div class="analytics-card">
+                    <h4>Query Performance</h4>
+                    <div class="performance-display">
+                        <p>Response Time: <strong>220ms</strong></p>
+                        <p class="trend-positive">Trend: +12%</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Capabilities -->
+            <section class="capabilities-section">
+                <h3>AI Capabilities</h3>
+                <div class="capabilities-grid">
+                    <div class="capability-card">
+                        <h4>🔍 Semantic Search</h4>
+                        <p>Understand meaning and context behind queries for precise document matching.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h4>🎯 Context-Aware Retrieval</h4>
+                        <p>Extract relevant information based on document context and user intent.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h4>💡 Knowledge Discovery</h4>
+                        <p>Uncover hidden patterns and relationships within your knowledge base.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h4>✨ Intelligent Summarization</h4>
+                        <p>Generate concise summaries of complex documents and topics.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h4>💬 Conversational Search</h4>
+                        <p>Natural language interactions for intuitive knowledge exploration.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h4>📖 Document Understanding</h4>
+                        <p>Comprehensive analysis and interpretation of document content.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Copyright © 2026 AI Document Retrieval Assistant. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
